@@ -6,7 +6,7 @@
 [![linkedin](https://img.shields.io/badge/zidan-linkedin-0077b5?style=for-the-badge&logo=linkedin&logocolor=white)](https://www.linkedin.com/in/mohamed-zidan-adc/)
 [![linkedin](https://img.shields.io/badge/mostafa-linkedin-0077b5?style=for-the-badge&logo=linkedin&logocolor=white)](https://www.linkedin.com/in/mostafa-mohie/)
 [![linkedin-post](https://img.shields.io/badge/post-linkedin-0077b5?style=for-the-badge&logo=linkedin&logocolor=white)]()
-[![twitter](https://img.shields.io/badge/x-1da1f2?style=for-the-badge&logo=x&logocolor=white)](https://x.com/aangpy)
+[![twitter](https://img.shields.io/badge/x-1da1f2?style=for-the-badge&logo=x&logocolor=white)](https://x.com/aangparker)
 
 <p align="center">
   <img src="evals/figures/mean_reward.png" alt="Mean reward by algorithm and Atari game" width="45%">
