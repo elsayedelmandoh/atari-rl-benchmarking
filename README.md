@@ -242,7 +242,6 @@ Contributions are welcome. To propose a change:
 
 ## Author
 
-- Elsayed Elmandoh - NLP engineer - [Linktree](https://linktr.ee/elsayedelmandoh)
-- Mohamed Hasan - data scientist - [LinkedIn](https://www.linkedin.com/in/mohamed-kamal-has/)
-- Mohamed Zidan - AI engineer - [LinkedIn](https://www.linkedin.com/in/mohamed-zidan-adc/)
-- Mostafa Elofy - AI engineer - [LinkedIn](https://www.linkedin.com/in/mostafa-mohie/)
+developed by
+
+* elsayed elmandoh - nlp/llm engineer - [elsayedelmandoh.github.io](https://elsayedelmandoh.github.io/)
