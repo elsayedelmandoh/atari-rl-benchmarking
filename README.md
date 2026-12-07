@@ -1,13 +1,5 @@
 # Benchmarking DQN, PPO, and DiscreteSAC on Atari 2600 Games
 
-[![github](https://img.shields.io/badge/GitHub-repo-100000?style=for-the-badge&logo=github&logoColor=white)](https://github.com/elsayedelmandoh/atari-rl-benchmarking)
-[![linkedin](https://img.shields.io/badge/elsayed-linkedin-0077b5?style=for-the-badge&logo=linkedin&logocolor=white)](https://www.linkedin.com/in/elsayed-elmandoh-b5849a1b8/)
-[![linkedin](https://img.shields.io/badge/kamal-linkedin-0077b5?style=for-the-badge&logo=linkedin&logocolor=white)](https://www.linkedin.com/in/mohamed-kamal-has/)
-[![linkedin](https://img.shields.io/badge/zidan-linkedin-0077b5?style=for-the-badge&logo=linkedin&logocolor=white)](https://www.linkedin.com/in/mohamed-zidan-adc/)
-[![linkedin](https://img.shields.io/badge/mostafa-linkedin-0077b5?style=for-the-badge&logo=linkedin&logocolor=white)](https://www.linkedin.com/in/mostafa-mohie/)
-[![linkedin-post](https://img.shields.io/badge/post-linkedin-0077b5?style=for-the-badge&logo=linkedin&logocolor=white)]()
-[![twitter](https://img.shields.io/badge/x-1da1f2?style=for-the-badge&logo=x&logocolor=white)](https://x.com/aangparker)
-
 <p align="center">
   <img src="evals/figures/mean_reward.png" alt="Mean reward by algorithm and Atari game" width="45%">
   &nbsp; &nbsp;
@@ -242,6 +234,4 @@ Contributions are welcome. To propose a change:
 
 ## Author
 
-developed by
-
-* elsayed elmandoh - nlp/llm engineer - [elsayedelmandoh.github.io](https://elsayedelmandoh.github.io/)
+elsayed elmandoh - AI Engineer - [elsayedelmandoh.github.io](https://elsayedelmandoh.github.io/)
