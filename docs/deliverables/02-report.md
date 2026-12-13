@@ -10,7 +10,7 @@ Benchmarking DQN, PPO, and DiscreteSAC on Atari 2600 Games
 
 Elsayed Elmandoh
 
-Mohamed Hasan
+Mohamed Kamal
 
 Mohamed Zidan
 

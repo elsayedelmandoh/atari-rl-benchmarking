@@ -232,6 +232,11 @@ Contributions are welcome. To propose a change:
 4. Run tests and lint checks when possible.
 5. Open a pull request with a short summary and any relevant results.
 
+## Contributors
+
+- Mohamed Kamal - Senior Data Scientist - [LinkedIn](https://www.linkedin.com/in/mohamed-kamal-has/)
+- Mohamed Zidan - Teaching Assistant at Air Defense College, MSc AI and Data Science at Queen's University - [LinkedIn](https://www.linkedin.com/in/mohamed-zidan-adc/)
+
 ## Author
 
 Elsayed Elmandoh - NLP/LLM Engineer - [elsayedelmandoh.github.io](https://elsayedelmandoh.github.io/)
