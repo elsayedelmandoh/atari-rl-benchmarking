@@ -13,6 +13,7 @@ Reproducible benchmarking of DQN, PPO, and a custom discrete-action SAC agent on
 - [Overview](#overview)
 - [Key Features](#key-features)
 - [Final Results Snapshot](#final-results-snapshot)
+- [Kaggle Notebook](#kaggle-notebook)
 - [Setup](#setup)
 - [Usage](#usage)
 - [Project Structure](#project-structure)
@@ -77,6 +78,10 @@ Playback MP4s for each final profile are stored under `artifacts/evaluation/play
 | DiscreteSAC | `artifacts/evaluation/playback/1m_1seed_StaDiscSac_diagnostic/` |
 
 Each folder contains game/algo-named subfolders with recorded episodes. See the [report](docs/deliverables/02-report.md#4---results) for qualitative playback findings, action-count diagnostics, and per-game behavior analysis.
+
+## Kaggle Notebook
+
+Kaggle notebook: [atari-rl-benchmarking-checkpoint-rescore](https://www.kaggle.com/code/elsayedelmandoh/atari-rl-benchmarking-checkpoint-rescore) - loads all 45 committed checkpoints, plays each one for five episodes under the evaluation wrappers, and reports the returns it measures per game and algorithm, in a fresh Kaggle run.
 
 ## Setup
 
