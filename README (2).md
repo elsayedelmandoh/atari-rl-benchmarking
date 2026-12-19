@@ -1,0 +1,249 @@
+# Benchmarking DQN, PPO, and DiscreteSAC on Atari 2600 Games
+
+<p align="center">
+  <img src="evals/figures/mean_reward.png" alt="Mean reward by algorithm and Atari game" width="45%">
+  &nbsp; &nbsp;
+  <img src="evals/figures/training_time.png" alt="Training time by algorithm and Atari game" width="45%">
+</p>
+
+Reproducible benchmarking of DQN, PPO, and a custom discrete-action SAC agent on Atari 2600 games using Gymnasium/ALE, Stable Baselines3, PyTorch, and profile-based experiment tracking.
+
+## Table of Contents
+
+- [Overview](#overview)
+- [Key Features](#key-features)
+- [Final Results Snapshot](#final-results-snapshot)
+- [Kaggle Notebook](#kaggle-notebook)
+- [Setup](#setup)
+- [Usage](#usage)
+- [Project Structure](#project-structure)
+- [Important Files](#important-files)
+- [Development](#development)
+- [License](#license)
+- [Contributing](#contributing)
+- [Author](#author)
+
+## Overview
+
+This project compares reinforcement learning agents on three Atari environments:
+
+- Pong
+- Breakout
+- Space Invaders
+
+The benchmark uses pixel observations, shared Atari preprocessing, runtime input-contract validation, checkpointed training, CSV/manifest result tracking, TensorBoard-compatible logs, diagnostic files, and playback videos. DQN and PPO are implemented through Stable Baselines3. SAC is represented by a custom `DiscreteSAC` implementation because standard SB3 SAC is intended for continuous action spaces, while Atari uses discrete actions.
+
+The main deliverable report is available at:
+
+```text
+docs/deliverables/02-report.pdf
+```
+
+## Key Features
+
+- Shared Atari preprocessing: grayscale, resize to `84x84`, frame skip, and four-frame stacking.
+- Config-driven experiments through `configs/*.json`.
+- Named benchmark profiles such as `100k_1seed`, `1m_5seeds`, and diagnostic profiles.
+- DQN and PPO baselines through Stable Baselines3.
+- Custom categorical-policy DiscreteSAC for Atari discrete action spaces.
+- Runtime model input validation before training.
+- Per-profile checkpoints, result CSVs, manifests, and playback videos.
+- PPO and DiscreteSAC diagnostic CSVs for action entropy, losses, Q statistics, and policy behavior.
+- Playback regeneration from saved checkpoints without retraining.
+
+## Final Results Snapshot
+
+The final report uses the same evidence profile for every algorithm:
+
+- Profile: `1m_5seeds`
+- Seeds: `0`, `1`, `2`, `3`, `4`
+- Games: Pong, Breakout, Space Invaders
+
+| Algorithm | Pong mean | Breakout mean | Space Invaders mean |
+|---|---:|---:|---:|
+| DQN | -8.14 | 14.66 | 324.66 |
+| PPO | -12.81 | 8.97 | 26.20 |
+| DiscreteSAC | 8.41 | 32.47 | 29.53 |
+
+All values are means across the five final seeds. See `docs/deliverables/02-report.md` for interpretation, caveats, diagnostics, and playback findings.
+
+### Playback Videos
+
+Playback MP4s for each final profile are stored under `artifacts/evaluation/playback/`:
+
+| Algorithm | Playback folder |
+|---|---|
+| DQN | `artifacts/evaluation/playback/1m_5seeds/` |
+| PPO | `artifacts/evaluation/playback/1m_1seed_ppo_diagnostic/` |
+| DiscreteSAC | `artifacts/evaluation/playback/1m_1seed_StaDiscSac_diagnostic/` |
+
+Each folder contains game/algo-named subfolders with recorded episodes. See the [report](docs/deliverables/02-report.md#4---results) for qualitative playback findings, action-count diagnostics, and per-game behavior analysis.
+
+## Kaggle Notebook
+
+Kaggle notebook: [atari-rl-benchmarking-checkpoint-rescore](https://www.kaggle.com/code/elsayedelmandoh/atari-rl-benchmarking-checkpoint-rescore) - loads all 45 committed checkpoints, plays each one for five episodes under the evaluation wrappers, and reports the returns it measures per game and algorithm, in a fresh Kaggle run.
+
+Weights & Biases: [atari-rl-benchmarking-checkpoint-rescore](https://forge.coreweave.com/wandb/elsayedelmandoh7/atari-rl-benchmarking-checkpoint-rescore) - the logged run.
+
+## Setup
+
+### Prerequisites
+
+- Git
+- Python 3.12 recommended
+- `uv` recommended for dependency management
+- Optional CUDA-capable GPU for faster PyTorch training
+
+### Clone
+
+```bash
+git clone https://github.com/elsayedelmandoh/atari-rl-benchmarking.git
+cd atari-rl-benchmarking
+```
+
+### Install
+
+Recommended:
+
+```bash
+uv sync --extra torch --extra rl --extra dev
+```
+
+Pip alternative:
+
+```bash
+python -m venv .venv
+.venv\Scripts\activate
+python -m pip install -e ".[torch,rl,dev]"
+```
+
+No API keys are required. `.env` is ignored and reserved for local overrides if needed.
+
+## Usage
+
+Run a tiny smoke profile:
+
+```bash
+python app.py 64_1seed
+```
+
+Run the main completed-style benchmark profile:
+
+```bash
+python app.py 1m_5seeds
+```
+
+Run DQN final evidence profile only:
+
+```bash
+python app.py 1m_5seeds --algo dqn
+```
+
+Run PPO final evidence profile only:
+
+```bash
+python app.py 1m_5seeds --algo ppo
+```
+
+Run DiscreteSAC final evidence profile only:
+
+```bash
+python app.py 1m_5seeds --algo discretesac
+```
+
+Run one algorithm on one game:
+
+```bash
+python app.py 1m_5seeds --algo discretesac --env pong
+```
+
+Regenerate playback from existing checkpoints:
+
+```bash
+python -m src.inference.record_playback 1m_5seeds pong
+python -m src.inference.record_playback 1m_5seeds all
+```
+
+Regenerate final figures used by the report:
+
+```bash
+python evals/analyze_pilot.py
+```
+
+## Project Structure
+
+```text
+atari-rl-benchmarking/
+  app.py                         Main benchmark runner
+  configs/                       Environment, algorithm, preprocessing, and profile configs
+  src/
+    config/                      Settings, config loading, logging
+    evaluation/                  Input contracts, metadata, metrics, reporting helpers
+    inference/                   Playback regeneration helpers
+    models/                      DQN, PPO, DiscreteSAC, training harness
+    utils/                       Atari environment creation and helper utilities
+  evals/
+    checkpoints/                 Result CSVs, manifests, checkpoints, diagnostics
+    figures/                     Analysis figures
+  artifacts/
+    preparing/input_samples/     Raw and preprocessed observation samples
+    evaluation/playback/         MP4 playback videos
+  docs/
+    deliverables/                Proposal/report materials
+    project-definition/          Problem, scope, architecture, workflow notes
+  logs/                          TensorBoard events and process logs
+  tests/                         Unit tests
+```
+
+## Important Files
+
+- `docs/deliverables/02-report.md`: final project report.
+- `docs/project-reference-guide.md`: technical guide to the project.
+- `configs/benchmark.json`: named run profiles.
+- `configs/algorithms.json`: DQN/PPO/DiscreteSAC settings.
+- `evals/checkpoints/<profile>/*_results_*.csv`: result tables.
+- `artifacts/evaluation/playback/<profile>/`: playback videos.
+- `evals/figures/*.png`: report figures generated from the final evidence profiles.
+
+## Development
+
+Run tests:
+
+```bash
+uv run pytest tests/ -v
+```
+
+Lint:
+
+```bash
+uv run ruff check src tests app.py
+```
+
+Format:
+
+```bash
+uv run ruff format src tests app.py
+```
+
+## License
+
+MIT. See `LICENSE`.
+
+## Contributing
+
+Contributions are welcome. To propose a change:
+
+1. Fork the repository.
+2. Create a feature branch.
+3. Make focused changes with clear commits.
+4. Run tests and lint checks when possible.
+5. Open a pull request with a short summary and any relevant results.
+
+## Contributors
+
+- Mohamed Kamal - Senior Data Scientist - [LinkedIn](https://www.linkedin.com/in/mohamed-kamal-has/)
+- Mohamed Zidan - Teaching Assistant at Air Defense College, MSc AI and Data Science at Queen's University - [LinkedIn](https://www.linkedin.com/in/mohamed-zidan-adc/)
+
+## Author
+
+Elsayed Elmandoh - NLP/LLM Engineer - [elsayedelmandoh.github.io](https://elsayedelmandoh.github.io/)
