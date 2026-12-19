@@ -1,5 +1,7 @@
 # Benchmarking DQN, PPO, and DiscreteSAC on Atari 2600 Games
 
+Weights & Biases: [atari-rl-benchmarking-checkpoint-rescore](https://forge.coreweave.com/wandb/elsayedelmandoh7/atari-rl-benchmarking-checkpoint-rescore) - the logged run.
+
 <p align="center">
   <img src="evals/figures/mean_reward.png" alt="Mean reward by algorithm and Atari game" width="45%">
   &nbsp; &nbsp;
